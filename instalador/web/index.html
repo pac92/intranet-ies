@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Instalador de la intranet</title>
+    <link rel="icon" href="marca-icono.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="tokens.css" />
+    <link rel="stylesheet" href="estilos.css" />
+  </head>
+  <body>
+    <header class="cabecera">
+      <img src="marca-icono.svg" alt="" width="32" height="32" />
+      <div>
+        <p class="producto" id="producto">Intranet</p>
+        <p class="subtitulo" id="subtitulo">Asistente de instalación</p>
+      </div>
+    </header>
+
+    <div class="marco">
+      <nav class="progreso" aria-label="Pasos de la instalación">
+        <ol id="lista-pasos"></ol>
+      </nav>
+
+      <main class="columna">
+        <div id="error" class="tarjeta tarjeta-error" role="alert" hidden></div>
+        <section id="paso" class="tarjeta" aria-live="polite">
+          <p class="cargando">Cargando…</p>
+        </section>
+        <div class="navegacion" id="navegacion" hidden>
+          <button type="button" class="boton secundario" id="atras">Atrás</button>
+          <button type="button" class="boton" id="continuar">Continuar</button>
+        </div>
+      </main>
+    </div>
+
+    <noscript>Este asistente necesita JavaScript activado en el navegador.</noscript>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+LEEME PRIMERO - Intranet IES v3.20.1
+
+Para instalar o actualizar la intranet, haz doble clic en el lanzador de tu sistema:
+
+  Windows ......... instalar-windows.cmd
+  macOS ........... instalar-mac.command  (la primera vez: clic derecho > Abrir)
+  Linux ........... bash instalar-linux.sh  (desde una terminal en esta carpeta)
+
+Se abrira una pagina en tu navegador que te guia paso a paso.
+Si no se abre sola, copia en el navegador la direccion que aparece en la ventana negra.
+Mas detalles en README.md.

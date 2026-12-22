@@ -1,0 +1,42 @@
+/*
+ * Tokens de marca de los sitios públicos (landing y documentación).
+ *
+ * Los valores salen de la intranet, que es la fuente de verdad visual:
+ *   - primario `#2563eb` = fallback de `--c-primary` (apps/intranet/src/client/style.css);
+ *   - fondo `slate-50` = el de AppShell; texto `slate-800` = fallback de `--c-text`;
+ *   - semáforo de puntos de convivencia (emerald-600 · amber-600 · rose-600);
+ *   - radio `rounded-xl` y curva `cubic-bezier(0.4, 0, 0.2, 1)` (`--transition` de la app);
+ *   - pila tipográfica de sistema: la app no carga fuentes, y los sitios tampoco.
+ * Si la app cambia uno de estos valores, se cambia aquí: manda la app.
+ *
+ * Prefijo `--b-*` para no chocar con las variables de VitePress (`--vp-*`) ni con las de la
+ * app (`--c-*`). El modo oscuro se activa con `[data-theme='dark']` o la clase `.dark`
+ * (la que pone VitePress).
+ */
+:root {
+  --b-primary: #2563eb;
+  --b-primary-strong: #1d4ed8;
+  --b-primary-soft: #eff6ff;
+  --b-bg: #f8fafc;
+  --b-surface: #ffffff;
+  --b-text: #1e293b;
+  --b-muted: #64748b;
+  --b-border: #e2e8f0;
+  --b-ok: #059669;
+  --b-warn: #d97706;
+  --b-danger: #e11d48;
+  --b-radius: 0.75rem;
+  --b-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --b-font-sans: ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+  --b-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+[data-theme='dark'],
+.dark {
+  --b-primary-soft: #172554;
+  --b-bg: #020617;
+  --b-surface: #0f172a;
+  --b-text: #e2e8f0;
+  --b-muted: #94a3b8;
+  --b-border: #1e293b;
+}

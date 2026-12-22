@@ -1,0 +1,345 @@
+/* Asistente de instalación — sobre los tokens de marca (`tokens.css`, prefijo --b-*). */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --b-primary-soft: #172554;
+    --b-bg: #020617;
+    --b-surface: #0f172a;
+    --b-text: #e2e8f0;
+    --b-muted: #94a3b8;
+    --b-border: #1e293b;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--b-bg);
+  color: var(--b-text);
+  font: 16px/1.55 var(--b-font-sans);
+}
+
+a {
+  color: var(--b-primary);
+}
+
+:focus-visible {
+  outline: 3px solid var(--b-primary);
+  outline-offset: 2px;
+}
+
+.cabecera {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--b-border);
+  background: var(--b-surface);
+}
+
+.cabecera p {
+  margin: 0;
+}
+
+.producto {
+  font-weight: 700;
+}
+
+.subtitulo {
+  color: var(--b-muted);
+  font-size: 0.875rem;
+}
+
+.marco {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  padding: 2rem 1rem 4rem;
+}
+
+.progreso {
+  flex: 0 0 13rem;
+}
+
+.progreso ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: paso;
+}
+
+.progreso li {
+  counter-increment: paso;
+}
+
+.progreso button {
+  display: flex;
+  width: 100%;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.4rem 0.5rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: none;
+  color: var(--b-muted);
+  font: inherit;
+  font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.progreso button::before {
+  content: counter(paso);
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--b-border);
+  border-radius: 50%;
+  font-size: 0.75rem;
+}
+
+.progreso button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.progreso .hecho button::before {
+  content: '✓';
+  border-color: var(--b-ok);
+  background: var(--b-ok);
+  color: #fff;
+}
+
+.progreso [aria-current='step'] button {
+  background: var(--b-primary-soft);
+  color: var(--b-text);
+  font-weight: 600;
+}
+
+.progreso [aria-current='step'] button::before {
+  border-color: var(--b-primary);
+  color: var(--b-primary);
+}
+
+.columna {
+  flex: 0 1 640px;
+  min-width: 0;
+}
+
+.tarjeta {
+  padding: 1.5rem;
+  border: 1px solid var(--b-border);
+  border-radius: var(--b-radius);
+  background: var(--b-surface);
+}
+
+.tarjeta h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.4rem;
+}
+
+.tarjeta h2:focus {
+  outline: none;
+}
+
+.tarjeta-error {
+  margin-bottom: 1rem;
+  border-color: var(--b-danger);
+}
+
+.tarjeta-error strong {
+  color: var(--b-danger);
+}
+
+.aviso {
+  padding: 0.75rem 1rem;
+  border-left: 4px solid var(--b-warn);
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--b-warn) 10%, transparent);
+}
+
+.ok {
+  color: var(--b-ok);
+  font-weight: 600;
+}
+
+.mudo {
+  color: var(--b-muted);
+  font-size: 0.9rem;
+}
+
+.navegacion {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1rem;
+}
+
+.boton {
+  padding: 0.6rem 1.2rem;
+  border: 1px solid var(--b-primary);
+  border-radius: 0.6rem;
+  background: var(--b-primary);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s var(--b-ease);
+}
+
+.boton:hover:not(:disabled) {
+  background: var(--b-primary-strong);
+}
+
+.boton:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.boton.secundario {
+  background: var(--b-surface);
+  color: var(--b-primary);
+}
+
+.boton.grande {
+  display: inline-block;
+  padding: 0.9rem 1.6rem;
+  font-size: 1.1rem;
+  text-decoration: none;
+}
+
+.enlace {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--b-primary);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+label {
+  display: block;
+  margin: 1rem 0 0.25rem;
+  font-weight: 600;
+}
+
+input[type='text'],
+input[type='email'] {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--b-border);
+  border-radius: 0.5rem;
+  background: var(--b-bg);
+  color: var(--b-text);
+  font: inherit;
+}
+
+.casilla {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  font-weight: 500;
+}
+
+.casilla input {
+  margin-top: 0.35rem;
+}
+
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.fase {
+  font-weight: 600;
+}
+
+details {
+  margin-top: 1rem;
+}
+
+summary {
+  cursor: pointer;
+  color: var(--b-muted);
+}
+
+.log {
+  max-height: 16rem;
+  overflow: auto;
+  margin: 0.5rem 0 0;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  background: #0f172a;
+  color: #e2e8f0;
+  font: 0.8rem/1.4 var(--b-font-mono);
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.url {
+  display: block;
+  margin: 0.5rem 0;
+  padding: 0.75rem;
+  border: 1px solid var(--b-border);
+  border-radius: 0.5rem;
+  background: var(--b-bg);
+  font: 0.95rem var(--b-font-mono);
+  word-break: break-all;
+}
+
+.captura {
+  width: 100%;
+  margin-top: 1rem;
+  border: 1px solid var(--b-border);
+  border-radius: 0.5rem;
+}
+
+.barra {
+  height: 0.5rem;
+  margin-top: 0.4rem;
+  border-radius: 1rem;
+  background: var(--b-border);
+  overflow: hidden;
+}
+
+.barra > div {
+  height: 100%;
+  background: var(--b-ok);
+}
+
+.barra.alto > div {
+  background: var(--b-warn);
+}
+
+@media (max-width: 760px) {
+  .marco {
+    flex-direction: column;
+    gap: 1rem;
+    padding-top: 1rem;
+  }
+
+  .progreso {
+    flex: none;
+    overflow-x: auto;
+  }
+
+  .progreso ol {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  .progreso button {
+    white-space: nowrap;
+  }
+
+  .progreso li:not([aria-current='step']) .texto {
+    display: none;
+  }
+}
